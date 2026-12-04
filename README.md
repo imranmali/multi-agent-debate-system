@@ -241,6 +241,11 @@ tests/                    # pytest suite
 openspec/                 # specs and change proposals
 ```
 
+## Benchmarks
+
+The [paired local-model benchmark](benchmarks/README.md) compares one answer with the
+full debate workflow on the same 24 exact-answer questions for each model.
+
 ## Development
 
 ```bash
