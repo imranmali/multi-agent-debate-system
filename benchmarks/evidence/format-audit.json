@@ -1,0 +1,55 @@
+{
+  "qwen2.5:3b": {
+    "baseline": {
+      "trials": 24,
+      "original_correct": 1,
+      "original_invalid": 5,
+      "diagnoses": {
+        "alternate_field": 3,
+        "truncated_prefix": 2
+      },
+      "complete_json_correct": 1,
+      "complete_json_invalid": 2,
+      "truncated_prefix_correct": 0
+    },
+    "debate": {
+      "trials": 24,
+      "original_correct": 0,
+      "original_invalid": 5,
+      "diagnoses": {
+        "unrecoverable": 3,
+        "wrapped_integer": 2
+      },
+      "complete_json_correct": 1,
+      "complete_json_invalid": 3,
+      "truncated_prefix_correct": 0
+    }
+  },
+  "llama3.2:3b": {
+    "baseline": {
+      "trials": 24,
+      "original_correct": 0,
+      "original_invalid": 11,
+      "diagnoses": {
+        "number_type": 6,
+        "truncated_prefix": 4,
+        "unrecoverable": 1
+      },
+      "complete_json_correct": 0,
+      "complete_json_invalid": 5,
+      "truncated_prefix_correct": 0
+    },
+    "debate": {
+      "trials": 24,
+      "original_correct": 1,
+      "original_invalid": 4,
+      "diagnoses": {
+        "truncated_prefix": 3,
+        "unrecoverable": 1
+      },
+      "complete_json_correct": 1,
+      "complete_json_invalid": 4,
+      "truncated_prefix_correct": 0
+    }
+  }
+}

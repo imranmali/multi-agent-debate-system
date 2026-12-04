@@ -1,0 +1,40 @@
+name: GPT benchmark
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: gpt-benchmark
+  cancel-in-progress: false
+
+jobs:
+  benchmark:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.12'
+      - name: Run paired GPT benchmark
+        env:
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+          PYTHONPATH: src
+        run: python benchmarks/run_gpt.py run gpt-results/gpt-5.4-mini.jsonl
+      - name: Verify evidence and generate summary
+        env:
+          PYTHONPATH: src
+        run: python benchmarks/run_gpt.py verify gpt-results/gpt-5.4-mini.jsonl > gpt-results/summary.json
+      - name: Upload evidence
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: gpt-benchmark-evidence
+          path: gpt-results/
+          if-no-files-found: ignore

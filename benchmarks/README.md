@@ -1,4 +1,64 @@
-# Paired local model benchmark
+# Multi-agent debate benchmarks
+
+## Output-format audit
+
+The original local-model run recorded **25 invalid answers in 96 trials (26.0%)**.
+An offline audit recovered an explicit integer from a complete JSON object in 11
+of those trials. The other 14 stayed invalid under this audit. One recovered
+answer was correct, so the aggregate exact-answer count moved from 2/96 to 3/96.
+These are post-hoc scoring results on the original responses.
+
+| Model | Arm | Original invalid | Invalid after complete-JSON audit | Original correct | Correct after audit |
+| --- | --- | ---: | ---: | ---: | ---: |
+| `qwen2.5:3b` | Baseline | 5/24 | 2/24 | 1/24 | 1/24 |
+| `qwen2.5:3b` | Debate | 5/24 | 3/24 | 0/24 | 1/24 |
+| `llama3.2:3b` | Baseline | 11/24 | 5/24 | 0/24 | 0/24 |
+| `llama3.2:3b` | Debate | 4/24 | 4/24 | 1/24 | 1/24 |
+
+The 11 recoveries came from six JSON numbers where the parser expected a string,
+three replies using the other arm's field name, and two serialized answer objects.
+Nine more replies hit the token limit after emitting a complete candidate integer
+but before closing the JSON. All nine candidates were wrong. Five replies contained
+no recoverable integer under these rules. The audit checks only explicit answer
+fields, and the historical primary scores below retain the original rules.
+
+See the [machine-readable audit](evidence/format-audit.json) or reproduce it after installing the project.
+
+```bash
+python benchmarks/audit_formats.py
+```
+
+## Structured GPT benchmark
+
+The [GPT runner](run_gpt.py) evaluates the same 24 tasks and alternates the order
+of the baseline and debate arms. Both use the pinned GPT-5.4 mini snapshot
+`gpt-5.4-mini-2026-03-17`, low reasoning effort and a 1,024-token output budget
+per request. The OpenAI Responses API enforces a role-specific JSON schema and an
+integer answer field. The runner converts that field to text for the existing
+orchestrator and scores exact equality against the key. It sends task questions
+and debate context to the API. Answer keys stay local to the scorer.
+
+The GPT run reports correct, wrong, invalid-format and failed trials out of all
+attempts, plus paired outcomes, latency, request counts and reported token usage.
+Call failures are recorded even when the debate orchestrator produces a fallback
+answer. A preflight request checks provider access and schema compatibility before
+measured trials. There are no automatic retries. Calls incur API usage charges.
+
+**Live GPT results are pending a credentialed run.** The model and response
+contract both differ from the historical run. A cross-model comparison cannot
+isolate the effect of structured output on its own.
+
+On GitHub, configure the `OPENAI_API_KEY` repository Actions secret and run the
+[GPT benchmark workflow](https://github.com/imranmali/multi-agent-debate-system/actions/workflows/gpt-benchmark.yml) on `main`.
+Download the evidence artifact, which contains the measured JSONL and its replayed
+summary. To run locally with the key already in the process environment:
+
+```bash
+python benchmarks/run_gpt.py run /tmp/debate-gpt/gpt-5.4-mini.jsonl
+python benchmarks/run_gpt.py verify /tmp/debate-gpt/gpt-5.4-mini.jsonl > /tmp/debate-gpt/summary.json
+```
+
+## Original paired local-model benchmark
 
 The study measures whether this repository's debate workflow changes exact-answer
 accuracy, latency and token use on the same questions within each model.
