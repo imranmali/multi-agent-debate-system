@@ -1,0 +1,390 @@
+{
+  "qwen2.5:3b": {
+    "manifest": {
+      "kind": "manifest",
+      "revision": "7abe9cec65b0fcf9e940b183ef6c2268686c6737",
+      "runner_sha256": "56405fd18728fbb5b79bdc401d22ed189915a17c1d77801cb1250cfa8132ceea",
+      "tasks_sha256": "50d6b473ee651bed2b262689bcb5ad5101205896ab2fe529628b6f2824fe548e",
+      "started_utc": "2026-12-04T22:58:15.022362+00:00",
+      "runtime": {
+        "ollama": "0.40.3",
+        "python": "3.12.14",
+        "os": "Darwin",
+        "os_version": "27.0.0",
+        "hardware": "Apple M4",
+        "arch": "arm64"
+      },
+      "model": {
+        "id": "qwen2.5:3b",
+        "digest": "357c53fb659c5076de1d65ccb0b397446227b71a42be9d1603d46168015c9e4b",
+        "details": {
+          "parent_model": "",
+          "format": "gguf",
+          "family": "qwen2",
+          "families": [
+            "qwen2"
+          ],
+          "parameter_size": "3.1B",
+          "quantization_level": "Q4_K_M",
+          "context_length": 32768,
+          "embedding_length": 2048,
+          "runner": "ggml"
+        }
+      },
+      "config": {
+        "num_agents": 3,
+        "max_rounds": 2,
+        "consensus_threshold": 0.6,
+        "voting_strategy": "weighted",
+        "allow_self_vote": false,
+        "timeout_seconds": 130,
+        "personas": [
+          "pragmatist",
+          "skeptic",
+          "innovator",
+          "analyst",
+          "contrarian",
+          "systems-thinker",
+          "user-advocate",
+          "risk-manager"
+        ],
+        "confidence_weights": {
+          "support": 0.4,
+          "quality": 0.3,
+          "agreement": 0.2,
+          "stability": 0.1
+        }
+      },
+      "options": {
+        "temperature": 0,
+        "seed": 42,
+        "num_ctx": 4096,
+        "num_predict": 192
+      },
+      "provider_cost_usd": 0,
+      "warmup": {
+        "request": {
+          "model": "qwen2.5:3b",
+          "messages": [
+            {
+              "role": "user",
+              "content": "Reply READY."
+            }
+          ],
+          "stream": false,
+          "think": false,
+          "keep_alive": "10m",
+          "options": {
+            "temperature": 0,
+            "seed": 42,
+            "num_ctx": 4096,
+            "num_predict": 8
+          }
+        },
+        "response": {
+          "model": "qwen2.5:3b",
+          "created_at": "2026-12-04T22:58:15.018881Z",
+          "message": {
+            "role": "assistant",
+            "content": "READY. How can I assist you today"
+          },
+          "done": true,
+          "done_reason": "length",
+          "total_duration": 2488456542,
+          "load_duration": 2039894792,
+          "prompt_eval_count": 32,
+          "prompt_eval_cached_count": 0,
+          "prompt_eval_duration": 285451000,
+          "eval_count": 8,
+          "eval_duration": 158174000
+        }
+      }
+    },
+    "arms": {
+      "baseline": {
+        "n": 24,
+        "correct": 1,
+        "accuracy": 0.041666666666666664,
+        "wrong": 18,
+        "invalid_format": 5,
+        "arm_errors": 0,
+        "requests": 24,
+        "responses": 24,
+        "transport_errors": 0,
+        "malformed_responses": 0,
+        "empty_contents": 0,
+        "length_stops": 2,
+        "usage_reported_responses": 24,
+        "prompt_tokens": 4404,
+        "output_tokens": 1983,
+        "wall_total_seconds": 71.82024091901258,
+        "wall_median_seconds": 2.4720306044910103,
+        "completed_debate_rounds": 0,
+        "two_round_debates": 0,
+        "consensus_reached": 0,
+        "agent_errors": 0,
+        "unparsed_critiques": 0,
+        "by_category": {
+          "finite counting": {
+            "correct": 0,
+            "n": 6
+          },
+          "modular arithmetic": {
+            "correct": 0,
+            "n": 6
+          },
+          "queue simulation": {
+            "correct": 1,
+            "n": 6
+          },
+          "shortest paths": {
+            "correct": 0,
+            "n": 6
+          }
+        }
+      },
+      "debate": {
+        "n": 24,
+        "correct": 0,
+        "accuracy": 0.0,
+        "wrong": 19,
+        "invalid_format": 5,
+        "arm_errors": 0,
+        "requests": 240,
+        "responses": 240,
+        "transport_errors": 0,
+        "malformed_responses": 0,
+        "empty_contents": 0,
+        "length_stops": 2,
+        "usage_reported_responses": 240,
+        "prompt_tokens": 70677,
+        "output_tokens": 14680,
+        "wall_total_seconds": 610.5983978353906,
+        "wall_median_seconds": 25.74076045851689,
+        "completed_debate_rounds": 24,
+        "two_round_debates": 0,
+        "consensus_reached": 24,
+        "agent_errors": 0,
+        "unparsed_critiques": 0,
+        "by_category": {
+          "finite counting": {
+            "correct": 0,
+            "n": 6
+          },
+          "modular arithmetic": {
+            "correct": 0,
+            "n": 6
+          },
+          "queue simulation": {
+            "correct": 0,
+            "n": 6
+          },
+          "shortest paths": {
+            "correct": 0,
+            "n": 6
+          }
+        }
+      }
+    },
+    "paired": {
+      "both_correct": 0,
+      "baseline_only": 1,
+      "debate_only": 0,
+      "neither_correct": 23
+    }
+  },
+  "llama3.2:3b": {
+    "manifest": {
+      "kind": "manifest",
+      "revision": "7abe9cec65b0fcf9e940b183ef6c2268686c6737",
+      "runner_sha256": "56405fd18728fbb5b79bdc401d22ed189915a17c1d77801cb1250cfa8132ceea",
+      "tasks_sha256": "50d6b473ee651bed2b262689bcb5ad5101205896ab2fe529628b6f2824fe548e",
+      "started_utc": "2026-12-04T23:09:49.041134+00:00",
+      "runtime": {
+        "ollama": "0.40.3",
+        "python": "3.12.14",
+        "os": "Darwin",
+        "os_version": "27.0.0",
+        "hardware": "Apple M4",
+        "arch": "arm64"
+      },
+      "model": {
+        "id": "llama3.2:3b",
+        "digest": "a80c4f17acd55265feec403c7aef86be0c25983ab279d83f3bcd3abbcb5b8b72",
+        "details": {
+          "parent_model": "",
+          "format": "gguf",
+          "family": "llama",
+          "families": [
+            "llama"
+          ],
+          "parameter_size": "3.2B",
+          "quantization_level": "Q4_K_M",
+          "context_length": 131072,
+          "embedding_length": 3072,
+          "runner": "ggml"
+        }
+      },
+      "config": {
+        "num_agents": 3,
+        "max_rounds": 2,
+        "consensus_threshold": 0.6,
+        "voting_strategy": "weighted",
+        "allow_self_vote": false,
+        "timeout_seconds": 130,
+        "personas": [
+          "pragmatist",
+          "skeptic",
+          "innovator",
+          "analyst",
+          "contrarian",
+          "systems-thinker",
+          "user-advocate",
+          "risk-manager"
+        ],
+        "confidence_weights": {
+          "support": 0.4,
+          "quality": 0.3,
+          "agreement": 0.2,
+          "stability": 0.1
+        }
+      },
+      "options": {
+        "temperature": 0,
+        "seed": 42,
+        "num_ctx": 4096,
+        "num_predict": 192
+      },
+      "provider_cost_usd": 0,
+      "warmup": {
+        "request": {
+          "model": "llama3.2:3b",
+          "messages": [
+            {
+              "role": "user",
+              "content": "Reply READY."
+            }
+          ],
+          "stream": false,
+          "think": false,
+          "keep_alive": "10m",
+          "options": {
+            "temperature": 0,
+            "seed": 42,
+            "num_ctx": 4096,
+            "num_predict": 8
+          }
+        },
+        "response": {
+          "model": "llama3.2:3b",
+          "created_at": "2026-12-04T23:09:49.037713Z",
+          "message": {
+            "role": "assistant",
+            "content": "READY."
+          },
+          "done": true,
+          "done_reason": "stop",
+          "total_duration": 2976854458,
+          "load_duration": 2802014583,
+          "prompt_eval_count": 28,
+          "prompt_eval_cached_count": 0,
+          "prompt_eval_duration": 107090000,
+          "eval_count": 3,
+          "eval_duration": 63728000
+        }
+      }
+    },
+    "arms": {
+      "baseline": {
+        "n": 24,
+        "correct": 0,
+        "accuracy": 0.0,
+        "wrong": 13,
+        "invalid_format": 11,
+        "arm_errors": 0,
+        "requests": 24,
+        "responses": 24,
+        "transport_errors": 0,
+        "malformed_responses": 0,
+        "empty_contents": 0,
+        "length_stops": 6,
+        "usage_reported_responses": 24,
+        "prompt_tokens": 4647,
+        "output_tokens": 3109,
+        "wall_total_seconds": 153.40216675098054,
+        "wall_median_seconds": 6.002708228887059,
+        "completed_debate_rounds": 0,
+        "two_round_debates": 0,
+        "consensus_reached": 0,
+        "agent_errors": 0,
+        "unparsed_critiques": 0,
+        "by_category": {
+          "finite counting": {
+            "correct": 0,
+            "n": 6
+          },
+          "modular arithmetic": {
+            "correct": 0,
+            "n": 6
+          },
+          "queue simulation": {
+            "correct": 0,
+            "n": 6
+          },
+          "shortest paths": {
+            "correct": 0,
+            "n": 6
+          }
+        }
+      },
+      "debate": {
+        "n": 24,
+        "correct": 1,
+        "accuracy": 0.041666666666666664,
+        "wrong": 19,
+        "invalid_format": 4,
+        "arm_errors": 0,
+        "requests": 249,
+        "responses": 249,
+        "transport_errors": 0,
+        "malformed_responses": 0,
+        "empty_contents": 0,
+        "length_stops": 10,
+        "usage_reported_responses": 249,
+        "prompt_tokens": 80499,
+        "output_tokens": 19199,
+        "wall_total_seconds": 1035.9876528764144,
+        "wall_median_seconds": 42.67666779155843,
+        "completed_debate_rounds": 25,
+        "two_round_debates": 1,
+        "consensus_reached": 24,
+        "agent_errors": 0,
+        "unparsed_critiques": 0,
+        "by_category": {
+          "finite counting": {
+            "correct": 0,
+            "n": 6
+          },
+          "modular arithmetic": {
+            "correct": 0,
+            "n": 6
+          },
+          "queue simulation": {
+            "correct": 1,
+            "n": 6
+          },
+          "shortest paths": {
+            "correct": 0,
+            "n": 6
+          }
+        }
+      }
+    },
+    "paired": {
+      "both_correct": 0,
+      "baseline_only": 0,
+      "debate_only": 1,
+      "neither_correct": 23
+    }
+  }
+}

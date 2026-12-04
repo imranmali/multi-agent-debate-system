@@ -1,0 +1,115 @@
+# Paired local model benchmark
+
+The study measures whether this repository's debate workflow changes exact-answer
+accuracy, latency and token use on the same questions within each model.
+
+## Results
+
+Qwen scored one fewer correct answer with debate and Llama scored one more.
+Debate took longer and consumed more tokens for both models. Each run used Q4_K_M
+weights on the same Apple M4 with Ollama 0.40.3 and Python 3.12.14.
+[Benchmark source revision](https://github.com/imranmali/multi-agent-debate-system/commit/7abe9cec65b0fcf9e940b183ef6c2268686c6737)
+
+| Model | Arm | Correct | Accuracy | Wrong integers | Invalid format | Arm errors |
+| --- | --- | ---: | ---: | ---: | ---: | ---: |
+| `qwen2.5:3b` | Baseline | 1/24 | 4.17% | 18 | 5 | 0 |
+| `qwen2.5:3b` | Debate | 0/24 | 0.00% | 19 | 5 | 0 |
+| `llama3.2:3b` | Baseline | 0/24 | 0.00% | 13 | 11 | 0 |
+| `llama3.2:3b` | Debate | 1/24 | 4.17% | 19 | 4 | 0 |
+
+| Model | Both correct | Baseline only | Debate only | Neither correct | Debate minus baseline |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| `qwen2.5:3b` | 0 | 1 | 0 | 23 | −4.17 pp |
+| `llama3.2:3b` | 0 | 0 | 1 | 23 | +4.17 pp |
+
+| Model | Arm | Requests | Prompt tokens | Output tokens | Total wall seconds | Median wall seconds |
+| --- | --- | ---: | ---: | ---: | ---: | ---: |
+| `qwen2.5:3b` | Baseline | 24 | 4,404 | 1,983 | 71.82 | 2.47 |
+| `qwen2.5:3b` | Debate | 240 | 70,677 | 14,680 | 610.60 | 25.74 |
+| `llama3.2:3b` | Baseline | 24 | 4,647 | 3,109 | 153.40 | 6.00 |
+| `llama3.2:3b` | Debate | 249 | 80,499 | 19,199 | 1,035.99 | 42.68 |
+
+All 96 trials and 537 measured requests completed, with zero transport or agent
+errors. The token cap stopped 2 Qwen baseline and 2 Qwen debate calls, and 6 Llama
+baseline and 10 Llama debate calls. All 48 debates reached consensus. Qwen stopped
+after one round on all 24 tasks. Llama used a second round on one task.
+Ollama reported token counts for every measured request. Provider fees were USD 0.
+
+Both correct answers came from queue simulation. On `queue-01`, the Qwen baseline
+was correct and its debate answer failed the format check. On `queue-04`, the
+Llama debate was correct and its baseline failed the format check. A single
+question changes an arm's accuracy by 4.17 percentage points, and the low scores
+leave little room to measure deterioration. These results provide little evidence
+about the direction of an accuracy effect beyond this fixture.
+
+## Protocol
+
+- **Sample.** [24 authored questions and worked keys](tasks.json), six each in modular
+  arithmetic, finite counting, queue simulation and shortest paths. The fixture is fixed
+  before inference. Every task has one integer answer and appears exactly once per arm
+  and model. The six per category are variations of the same task template.
+- **Baseline.** One local chat completion with a direct answer and a brief rationale.
+  The question and answer-format instructions are shared across arms. The baseline uses
+  a neutral system prompt; the debate uses the repository's role-specific prompts.
+- **Debate.** The normal `DebateOrchestrator` runs each model in every role. It uses
+  three personas, up to two rounds, weighted Borda voting, consensus threshold 0.6,
+  self-vote disabled and the default confidence weights. The primary outcome is the
+  orchestrator's emitted final answer, including its normal fallback behavior.
+- **Inference.** Ollama on loopback with two quantized 3B model IDs, JSON mode,
+  temperature 0, seed 42, context 4096 and 192 generated tokens maximum per call.
+  One warmup request per model precedes timing. Trials run serially within each
+  model, with the arm order alternating by fixture index. Agents within a phase submit
+  concurrent requests. HTTP timeout is 120 seconds and the orchestration timeout
+  is 130 seconds. The client makes no retries.
+- **Scoring.** After the arm's normal answer extraction, strip surrounding whitespace
+  and require a single signed or unsigned ASCII decimal integer. Credit requires exact
+  equality with the key. Prose, malformed results, and arm errors score zero and remain
+  in the denominator. The verifier replays the logged responses through the existing
+  parsers and orchestrator, matches every request payload and checks each stored outcome.
+- **Resources.** Wall time covers the complete arm from request setup through final
+  scoring and excludes warmup. Token totals sum Ollama's reported prompt and evaluation
+  counts across all completed responses, including any undesired completions. The local
+  run incurs USD 0 in provider fees. Hardware and electricity costs are unmeasured.
+
+## Reproduce
+
+With Python 3.10+ and a running [Ollama server](https://ollama.com/) listening on
+`127.0.0.1:11434`, use a fresh output directory from the repository root.
+
+```bash
+python -m venv .venv
+source .venv/bin/activate
+python -m pip install -e .
+ollama pull qwen2.5:3b
+ollama pull llama3.2:3b
+python benchmarks/run.py run qwen2.5:3b /tmp/debate-reproduction
+python benchmarks/run.py run llama3.2:3b /tmp/debate-reproduction
+python benchmarks/run.py verify /tmp/debate-reproduction > /tmp/debate-reproduction/summary.json
+```
+
+Match the full model digests and Ollama version in the evidence manifests. Model tags
+can change. Every measured request contains its exact system prompt, user prompt and
+generation options. Live output and timing can vary with hardware, runtime and caching.
+Offline verification replays responses and requires no model installation or network.
+
+This study is exploratory. The 24 task instances share four templates, there is one
+generation per task and arm, and both models are small local checkpoints. The debate
+receives a larger inference budget through its additional calls, so the comparison
+measures the end-to-end workflows under their respective budgets. Accuracy is an
+exact-output measure and does not grade the rationale or calibrate debate confidence.
+
+## Evidence and offline verification
+
+- [Qwen2.5 3B raw JSONL](evidence/qwen2.5-3b.jsonl)
+- [Llama 3.2 3B raw JSONL](evidence/llama3.2-3b.jsonl)
+- [Machine-readable results and run manifests](evidence/summary.json)
+
+```bash
+python benchmarks/run.py verify benchmarks/evidence > /tmp/verified-debate-summary.json
+diff -u benchmarks/evidence/summary.json /tmp/verified-debate-summary.json
+```
+
+Each JSONL starts with a manifest containing the benchmarked Git revision, source and
+fixture hashes, model digest, quantization, runtime, warmup and configuration. It then
+keeps every measured trial with its call payloads, unedited model responses, timings and
+errors. Debate records also include the parsed proposals, critiques, votes and final outcome.
