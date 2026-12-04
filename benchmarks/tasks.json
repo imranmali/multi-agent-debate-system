@@ -1,0 +1,170 @@
+[
+  {
+    "id": "mod-01",
+    "category": "modular arithmetic",
+    "question": "What is the least nonnegative remainder when 7^23 + 5^12 is divided by 19? The ^ symbol means exponentiation.",
+    "answer": 3,
+    "solution": "The two powers have remainders 11 and 11 modulo 19. Reduce their sum modulo 19."
+  },
+  {
+    "id": "mod-02",
+    "category": "modular arithmetic",
+    "question": "What is the least nonnegative remainder when 13^17 + 3^14 is divided by 23? The ^ symbol means exponentiation.",
+    "answer": 10,
+    "solution": "The two powers have remainders 6 and 4 modulo 23. Reduce their sum modulo 23."
+  },
+  {
+    "id": "mod-03",
+    "category": "modular arithmetic",
+    "question": "What is the least nonnegative remainder when 11^29 + 8^15 is divided by 17? The ^ symbol means exponentiation.",
+    "answer": 5,
+    "solution": "The two powers have remainders 7 and 15 modulo 17. Reduce their sum modulo 17."
+  },
+  {
+    "id": "mod-04",
+    "category": "modular arithmetic",
+    "question": "What is the least nonnegative remainder when 9^32 + 7^18 is divided by 29? The ^ symbol means exponentiation.",
+    "answer": 1,
+    "solution": "The two powers have remainders 7 and 23 modulo 29. Reduce their sum modulo 29."
+  },
+  {
+    "id": "mod-05",
+    "category": "modular arithmetic",
+    "question": "What is the least nonnegative remainder when 12^21 + 5^19 is divided by 31? The ^ symbol means exponentiation.",
+    "answer": 3,
+    "solution": "The two powers have remainders 29 and 5 modulo 31. Reduce their sum modulo 31."
+  },
+  {
+    "id": "mod-06",
+    "category": "modular arithmetic",
+    "question": "What is the least nonnegative remainder when 17^25 + 11^16 is divided by 37? The ^ symbol means exponentiation.",
+    "answer": 11,
+    "solution": "The two powers have remainders 22 and 26 modulo 37. Reduce their sum modulo 37."
+  },
+  {
+    "id": "count-01",
+    "category": "finite counting",
+    "question": "How many integers from 17 through 96, inclusive, are divisible by exactly one of 4 and 6?",
+    "answer": 20,
+    "solution": "The range contains 20 multiples of 4, 14 multiples of 6, and 7 multiples of both. Subtract the overlap twice: 20 + 14 − 2 × 7."
+  },
+  {
+    "id": "count-02",
+    "category": "finite counting",
+    "question": "How many integers from 9 through 87, inclusive, are divisible by exactly one of 5 and 7?",
+    "answer": 23,
+    "solution": "The range contains 16 multiples of 5, 11 multiples of 7, and 2 multiples of both. Subtract the overlap twice: 16 + 11 − 2 × 2."
+  },
+  {
+    "id": "count-03",
+    "category": "finite counting",
+    "question": "How many integers from 28 through 143, inclusive, are divisible by exactly one of 6 and 9?",
+    "answer": 19,
+    "solution": "The range contains 19 multiples of 6, 12 multiples of 9, and 6 multiples of both. Subtract the overlap twice: 19 + 12 − 2 × 6."
+  },
+  {
+    "id": "count-04",
+    "category": "finite counting",
+    "question": "How many integers from 31 through 172, inclusive, are divisible by exactly one of 8 and 12?",
+    "answer": 18,
+    "solution": "The range contains 18 multiples of 8, 12 multiples of 12, and 6 multiples of both. Subtract the overlap twice: 18 + 12 − 2 × 6."
+  },
+  {
+    "id": "count-05",
+    "category": "finite counting",
+    "question": "How many integers from 12 through 133, inclusive, are divisible by exactly one of 4 and 10?",
+    "answer": 31,
+    "solution": "The range contains 31 multiples of 4, 12 multiples of 10, and 6 multiples of both. Subtract the overlap twice: 31 + 12 − 2 × 6."
+  },
+  {
+    "id": "count-06",
+    "category": "finite counting",
+    "question": "How many integers from 39 through 205, inclusive, are divisible by exactly one of 7 and 11?",
+    "answer": 35,
+    "solution": "The range contains 24 multiples of 7, 15 multiples of 11, and 2 multiples of both. Subtract the overlap twice: 24 + 15 − 2 × 2."
+  },
+  {
+    "id": "queue-01",
+    "category": "queue simulation",
+    "question": "A queue starts as [4, 7, 2], front to back. Operation S removes the front number, adds 1 to it and appends the result at the back. D removes the front number. R reverses the whole queue. A(x) appends x to the back. Apply S, D, R, A(9), S, D, R, S in that order. What is the final front number?",
+    "answer": 9,
+    "solution": "Queue after each operation: [7, 2, 5] → [2, 5] → [5, 2] → [5, 2, 9] → [2, 9, 6] → [9, 6] → [6, 9] → [9, 7]."
+  },
+  {
+    "id": "queue-02",
+    "category": "queue simulation",
+    "question": "A queue starts as [8, 3, 6], front to back. Operation S removes the front number, adds 1 to it and appends the result at the back. D removes the front number. R reverses the whole queue. A(x) appends x to the back. Apply D, S, A(5), R, S, D, S, R in that order. What is the final front number?",
+    "answer": 7,
+    "solution": "Queue after each operation: [3, 6] → [6, 4] → [6, 4, 5] → [5, 4, 6] → [4, 6, 6] → [6, 6] → [6, 7] → [7, 6]."
+  },
+  {
+    "id": "queue-03",
+    "category": "queue simulation",
+    "question": "A queue starts as [2, 9, 5], front to back. Operation S removes the front number, adds 1 to it and appends the result at the back. D removes the front number. R reverses the whole queue. A(x) appends x to the back. Apply R, A(4), D, S, R, D, A(7), S in that order. What is the final front number?",
+    "answer": 2,
+    "solution": "Queue after each operation: [5, 9, 2] → [5, 9, 2, 4] → [9, 2, 4] → [2, 4, 10] → [10, 4, 2] → [4, 2] → [4, 2, 7] → [2, 7, 5]."
+  },
+  {
+    "id": "queue-04",
+    "category": "queue simulation",
+    "question": "A queue starts as [6, 4, 8], front to back. Operation S removes the front number, adds 1 to it and appends the result at the back. D removes the front number. R reverses the whole queue. A(x) appends x to the back. Apply A(3), D, R, S, A(9), D, R, S in that order. What is the final front number?",
+    "answer": 4,
+    "solution": "Queue after each operation: [6, 4, 8, 3] → [4, 8, 3] → [3, 8, 4] → [8, 4, 4] → [8, 4, 4, 9] → [4, 4, 9] → [9, 4, 4] → [4, 4, 10]."
+  },
+  {
+    "id": "queue-05",
+    "category": "queue simulation",
+    "question": "A queue starts as [5, 2, 7], front to back. Operation S removes the front number, adds 1 to it and appends the result at the back. D removes the front number. R reverses the whole queue. A(x) appends x to the back. Apply R, S, D, A(6), R, S, D, A(4) in that order. What is the final front number?",
+    "answer": 5,
+    "solution": "Queue after each operation: [7, 2, 5] → [2, 5, 8] → [5, 8] → [5, 8, 6] → [6, 8, 5] → [8, 5, 7] → [5, 7] → [5, 7, 4]."
+  },
+  {
+    "id": "queue-06",
+    "category": "queue simulation",
+    "question": "A queue starts as [9, 6, 3], front to back. Operation S removes the front number, adds 1 to it and appends the result at the back. D removes the front number. R reverses the whole queue. A(x) appends x to the back. Apply S, R, A(8), D, S, R, A(2), D in that order. What is the final front number?",
+    "answer": 8,
+    "solution": "Queue after each operation: [6, 3, 10] → [10, 3, 6] → [10, 3, 6, 8] → [3, 6, 8] → [6, 8, 4] → [4, 8, 6] → [4, 8, 6, 2] → [8, 6, 2]."
+  },
+  {
+    "id": "route-01",
+    "category": "shortest paths",
+    "question": "In an undirected graph, the only edges and their positive traversal costs are A–B 4, A–C 9, B–C 2, B–D 6, B–E 13, C–D 1, C–E 7, D–E 3. What is the minimum total cost of a path from A to E?",
+    "answer": 10,
+    "solution": "Enumerating simple A-to-E paths gives costs 10, 13, 13, 13, 16, 17, 18, 20, 24, 29. A–B–C–D–E has minimum cost 10."
+  },
+  {
+    "id": "route-02",
+    "category": "shortest paths",
+    "question": "In an undirected graph, the only edges and their positive traversal costs are A–B 8, A–C 3, B–C 2, B–D 2, B–E 9, C–D 7, C–E 10, D–E 3. What is the minimum total cost of a path from A to E?",
+    "answer": 10,
+    "solution": "Enumerating simple A-to-E paths gives costs 10, 13, 13, 13, 14, 17, 20, 20, 21, 27. A–C–B–D–E has minimum cost 10."
+  },
+  {
+    "id": "route-03",
+    "category": "shortest paths",
+    "question": "In an undirected graph, the only edges and their positive traversal costs are A–B 7, A–C 4, B–C 4, B–D 2, B–E 5, C–D 3, C–E 4, D–E 6. What is the minimum total cost of a path from A to E?",
+    "answer": 8,
+    "solution": "Enumerating simple A-to-E paths gives costs 8, 12, 13, 13, 14, 15, 15, 16, 16, 20. A–C–E has minimum cost 8."
+  },
+  {
+    "id": "route-04",
+    "category": "shortest paths",
+    "question": "In an undirected graph, the only edges and their positive traversal costs are A–B 3, A–C 8, B–C 2, B–D 5, B–E 9, C–D 6, C–E 5, D–E 4. What is the minimum total cost of a path from A to E?",
+    "answer": 10,
+    "solution": "Enumerating simple A-to-E paths gives costs 10, 12, 12, 13, 15, 18, 19, 19, 19, 28. A–B–C–E has minimum cost 10."
+  },
+  {
+    "id": "route-05",
+    "category": "shortest paths",
+    "question": "In an undirected graph, the only edges and their positive traversal costs are A–B 4, A–C 7, B–C 1, B–D 9, B–E 6, C–D 3, C–E 11, D–E 2. What is the minimum total cost of a path from A to E?",
+    "answer": 10,
+    "solution": "Enumerating simple A-to-E paths gives costs 10, 10, 12, 14, 15, 16, 18, 19, 25, 27. A–B–C–D–E has minimum cost 10."
+  },
+  {
+    "id": "route-06",
+    "category": "shortest paths",
+    "question": "In an undirected graph, the only edges and their positive traversal costs are A–B 9, A–C 4, B–C 2, B–D 3, B–E 7, C–D 6, C–E 13, D–E 2. What is the minimum total cost of a path from A to E?",
+    "answer": 11,
+    "solution": "Enumerating simple A-to-E paths gives costs 11, 12, 13, 14, 16, 17, 19, 20, 24, 31. A–C–B–D–E has minimum cost 11."
+  }
+]
