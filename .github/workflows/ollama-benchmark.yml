@@ -29,6 +29,7 @@ jobs:
             category: shortest paths
     env:
 
+      OLLAMA_NO_CLOUD: 'true'
       OLLAMA_NUM_PARALLEL: '1'
       OLLAMA_MAX_LOADED_MODELS: '1'
       OLLAMA_HOST: '127.0.0.1:11434'
@@ -40,12 +41,12 @@ jobs:
       - uses: actions/setup-python@v7
         with:
           python-version: '3.12'
-      - name: Install Ollama CPU runtime
+      - name: Install Ollama runtime
         run: |
           set -o pipefail
           mkdir -p "$RUNNER_TEMP/ollama"
           curl --retry 3 -fsSL https://github.com/ollama/ollama/releases/download/v0.40.3/ollama-linux-amd64.tar.zst |
-            tar --zstd -x -C "$RUNNER_TEMP/ollama" --wildcards 'bin/ollama' 'lib/ollama/libggml*'
+            tar --zstd -x -C "$RUNNER_TEMP/ollama"
           echo "$RUNNER_TEMP/ollama/bin" >> "$GITHUB_PATH"
       - name: Run paired Ollama benchmark
         env:
