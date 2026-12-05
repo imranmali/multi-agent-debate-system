@@ -1,0 +1,97 @@
+name: Ollama GPT benchmark
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ollama-gpt-benchmark
+  cancel-in-progress: false
+
+jobs:
+  benchmark:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - id: modular
+            category: modular arithmetic
+          - id: counting
+            category: finite counting
+          - id: queue
+            category: queue simulation
+          - id: routes
+            category: shortest paths
+    env:
+      OLLAMA_MODELS: ${{ runner.temp }}/ollama-models
+      OLLAMA_NUM_PARALLEL: '1'
+      OLLAMA_MAX_LOADED_MODELS: '1'
+      OLLAMA_HOST: '127.0.0.1:11434'
+      PYTHONPATH: src
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.12'
+      - name: Install Ollama CPU runtime
+        run: |
+          set -o pipefail
+          mkdir -p "$RUNNER_TEMP/ollama"
+          curl --retry 3 -fsSL https://github.com/ollama/ollama/releases/download/v0.40.3/ollama-linux-amd64.tar.zst |
+            tar --zstd -x -C "$RUNNER_TEMP/ollama" --wildcards 'bin/ollama' 'lib/ollama/libggml*'
+          echo "$RUNNER_TEMP/ollama/bin" >> "$GITHUB_PATH"
+      - name: Run paired Ollama benchmark
+        env:
+          CATEGORY: ${{ matrix.category }}
+          SHARD_ID: ${{ matrix.id }}
+        run: |
+          ollama serve > "$RUNNER_TEMP/ollama.log" 2>&1 &
+          trap 'kill "$!" 2>/dev/null || true' EXIT
+          for attempt in {1..20}; do
+            if curl -fsS http://127.0.0.1:11434/api/version; then break; fi
+            sleep 1
+          done
+          df -h "$RUNNER_TEMP"
+          free -h
+          ollama pull gpt-oss:20b
+          python benchmarks/run_gpt.py run "ollama-results/$SHARD_ID.jsonl" --provider ollama --category "$CATEGORY"
+          python benchmarks/run_gpt.py verify "ollama-results/$SHARD_ID.jsonl" --provider ollama > "ollama-results/$SHARD_ID.json"
+      - name: Show server diagnostics on failure
+        if: failure()
+        run: if [ -f "$RUNNER_TEMP/ollama.log" ]; then tail -60 "$RUNNER_TEMP/ollama.log"; fi
+      - uses: actions/upload-artifact@v7
+        with:
+          name: ollama-gpt-${{ matrix.id }}
+          path: ollama-results/
+          if-no-files-found: error
+  verify:
+    needs: benchmark
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.12'
+      - uses: actions/download-artifact@v8
+        with:
+          pattern: ollama-gpt-*
+          merge-multiple: true
+          path: ollama-results
+      - name: Verify the full benchmark
+        env:
+          PYTHONPATH: src
+        run: python benchmarks/run_gpt.py verify ollama-results/*.jsonl --provider ollama > ollama-results/summary.json
+      - uses: actions/upload-artifact@v7
+        with:
+          name: gpt-oss-benchmark-evidence
+          path: ollama-results/
+          if-no-files-found: error

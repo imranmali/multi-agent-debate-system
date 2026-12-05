@@ -58,6 +58,25 @@ python benchmarks/run_gpt.py run /tmp/debate-gpt/gpt-5.4-mini.jsonl
 python benchmarks/run_gpt.py verify /tmp/debate-gpt/gpt-5.4-mini.jsonl > /tmp/debate-gpt/summary.json
 ```
 
+## GPT-OSS on Ollama
+
+The same structured runner supports OpenAI's open-weight `gpt-oss:20b` through
+a local Ollama server. Both arms use named low reasoning effort, seed 42, temperature
+0, and a role-specific JSON schema. The same 24-task fixture and exact scorer apply.
+This run uses no OpenAI API key. Ollama lists the model download at about 14 GB.
+
+```bash
+ollama pull gpt-oss:20b
+python benchmarks/run_gpt.py run /tmp/debate-gpt-oss/results.jsonl --provider ollama
+python benchmarks/run_gpt.py verify /tmp/debate-gpt-oss/results.jsonl --provider ollama
+```
+
+The [Ollama GitHub Actions workflow](https://github.com/imranmali/multi-agent-debate-system/actions/workflows/ollama-benchmark.yml)
+runs one fixture category per CPU runner and verifies all four shards together.
+Artifacts retain final model replies, Ollama usage and the model digest for each shard.
+The optional reasoning trace is excluded from evidence. Timings across parallel
+shards report per-trial elapsed time and summed arm time. Published results are pending.
+
 ## Original paired local-model benchmark
 
 The study measures whether this repository's debate workflow changes exact-answer
