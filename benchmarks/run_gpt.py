@@ -84,7 +84,12 @@ def payload(request: LLMRequest, provider: str = "openai") -> dict:
         return {
             "model": OLLAMA_MODEL,
             "messages": [
-                {"role": "system", "content": instructions},
+                {
+                    "role": "system",
+                    "content": (
+                        instructions + "\nJSON schema: " + json.dumps(SCHEMAS[request.role])
+                    ),
+                },
                 {"role": "user", "content": prompt},
             ],
             "stream": False,
@@ -314,6 +319,8 @@ async def run(tasks: list[Task], path: Path, key: str, provider: str, category: 
             )
         )
     except BackendError as exc:
+        if provider == "ollama" and (response := preflight.calls[0].get("response")):
+            print("Ollama synthetic preflight response:", json.dumps(response)[:1000], flush=True)
         raise SystemExit(f"GPT preflight failed: {exc}") from exc
     path.parent.mkdir(parents=True, exist_ok=True)
     with path.open("x", encoding="utf-8") as output:
