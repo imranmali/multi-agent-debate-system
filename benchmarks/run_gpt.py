@@ -126,6 +126,35 @@ def completion(call: dict) -> str:
     return json.dumps(result, ensure_ascii=False)
 
 
+SAFE_API_ERROR_CODES = frozenset(
+    {
+        "billing_hard_limit_reached",
+        "insufficient_quota",
+        "rate_limit_exceeded",
+        "slow_down",
+        "server_is_overloaded",
+        "invalid_api_key",
+        "model_not_found",
+        "unsupported_value",
+    }
+)
+
+
+def describe_http_error(exc: HTTPError) -> str:
+    """Keep the HTTP status and known error code, excluding provider messages and headers."""
+    status = f"OpenAI HTTP {exc.code}"
+    try:
+        with exc:
+            body = json.loads(exc.read(16_384))
+    except (OSError, ValueError):
+        return status
+    details = body.get("error") if isinstance(body, dict) else None
+    code = details.get("code") if isinstance(details, dict) else None
+    if isinstance(code, str) and code in SAFE_API_ERROR_CODES:
+        return f"{status} ({code})"
+    return status
+
+
 class NoRedirect(HTTPRedirectHandler):
     """Keep the request and its Authorization header on the configured endpoint."""
 
@@ -155,7 +184,7 @@ class GPTBackend:
         try:
             call["response"] = await asyncio.to_thread(self.send, call["request"])
         except HTTPError as exc:
-            call["error"] = f"OpenAI HTTP {exc.code}"
+            call["error"] = describe_http_error(exc)
         except (URLError, TimeoutError, OSError, ValueError) as exc:
             call["error"] = f"OpenAI transport/decoding error ({type(exc).__name__})"
         except asyncio.CancelledError:
