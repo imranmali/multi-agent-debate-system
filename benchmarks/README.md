@@ -75,7 +75,46 @@ The [Ollama GitHub Actions workflow](https://github.com/imranmali/multi-agent-de
 runs one fixture category per CPU runner and verifies all four shards together.
 Artifacts retain final model replies, Ollama usage and the model digest for each shard.
 The optional reasoning trace is excluded from evidence. Timings across parallel
-shards report per-trial elapsed time and summed arm time. Published results are pending.
+shards report per-trial elapsed time and summed arm time.
+
+### GPT-OSS results
+
+The 5 December 2026 run evaluated all 24 questions with both arms. It used `gpt-oss:20b` (MXFP4) on CPU with Ollama 0.40.3. Provider API fees were USD 0.
+
+| Arm | Correct | Accuracy | Wrong integers | Invalid format | Arm errors |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Baseline | 22/24 | 91.67% | 2 | 0 | 0 |
+| Debate | 24/24 | 100.00% | 0 | 0 | 0 |
+
+| Both correct | Baseline only | Debate only | Neither correct | Debate minus baseline |
+| ---: | ---: | ---: | ---: | ---: |
+| 22 | 0 | 2 | 0 | +8.33 pp |
+
+| Arm | Requests | Calls with errors | Responses with token counts | Prompt tokens | Output tokens | Median seconds per trial | Summed trial seconds |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Baseline | 24 | 0 | 24 | 7,431 | 6,308 | 51.38 | 1228.69 |
+| Debate | 231 | 63 | 168 | 70,787 | 31,253 | 377.18 | 9211.49 |
+
+Debate answered two additional questions correctly, `mod-05` and `mod-06`, for an
+8.33 percentage point gain on this fixture. Its median trial took 7.34 times as
+long and it made 231 requests versus 24 for the baseline.
+
+Ollama timed out on 63 debate requests. The orchestrator still returned a scored
+answer for every trial. Token totals cover responses that reported usage.
+
+The fixture has four templates with six questions each and the debate arm uses additional inference requests. The comparison measures these end-to-end workflows on this fixture. Timing sums exclude model setup and add per-trial elapsed times across the four parallel runners.
+
+- [GitHub Actions run and verifier](https://github.com/imranmali/multi-agent-debate-system/actions/runs/47454146441)
+- [Pinned runner revision](https://github.com/imranmali/multi-agent-debate-system/commit/56823e0da3a86d41cc7af45131a7800e431f6be8)
+- [Verified JSON summary](evidence/gpt-oss-20b-ollama-summary.json)
+- [Evidence archive with all four JSONL shards](evidence/gpt-oss-20b-ollama-evidence.zip)
+
+Replay the published archive from the repository root.
+
+```bash
+unzip benchmarks/evidence/gpt-oss-20b-ollama-evidence.zip -d /tmp/debate-gpt-oss-evidence
+PYTHONPATH=src python benchmarks/run_gpt.py verify /tmp/debate-gpt-oss-evidence/*.jsonl --provider ollama
+```
 
 ## Original paired local-model benchmark
 

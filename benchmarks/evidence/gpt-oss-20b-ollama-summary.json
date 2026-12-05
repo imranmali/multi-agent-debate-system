@@ -1,0 +1,518 @@
+{
+  "manifests": [
+    {
+      "kind": "manifest",
+      "revision": "56823e0da3a86d41cc7af45131a7800e431f6be8",
+      "started_utc": "2026-12-05T00:26:25.391868+00:00",
+      "runtime": {
+        "python": "3.12.16",
+        "os": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.43",
+        "ollama": "0.40.3",
+        "model_digest": "f38aa0c53da5f8c49d08c43a99df24ff53167fe68e24664a7777288e7656fdfe",
+        "model_details": {
+          "parent_model": "dhiltgen/gpt-oss:20b-llamacpp",
+          "format": "gguf",
+          "family": "gpt-oss",
+          "families": [
+            "gpt-oss"
+          ],
+          "parameter_size": "20.9B",
+          "quantization_level": "MXFP4",
+          "context_length": 131072,
+          "embedding_length": 2880,
+          "runner": "llamacpp"
+        }
+      },
+      "protocol": {
+        "provider": "ollama",
+        "model": "gpt-oss:20b",
+        "endpoint": "http://127.0.0.1:11434/api/chat",
+        "runner_sha256": "66e2c2824a9063cc1e41681ad0c35b0330ea4249d00ce6d132ac090c2ca204d5",
+        "shared_runner_sha256": "56405fd18728fbb5b79bdc401d22ed189915a17c1d77801cb1250cfa8132ceea",
+        "tasks_sha256": "50d6b473ee651bed2b262689bcb5ad5101205896ab2fe529628b6f2824fe548e",
+        "config": {
+          "num_agents": 3,
+          "max_rounds": 2,
+          "consensus_threshold": 0.6,
+          "voting_strategy": "weighted",
+          "allow_self_vote": false,
+          "timeout_seconds": 130,
+          "personas": [
+            "pragmatist",
+            "skeptic",
+            "innovator",
+            "analyst",
+            "contrarian",
+            "systems-thinker",
+            "user-advocate",
+            "risk-manager"
+          ],
+          "confidence_weights": {
+            "support": 0.4,
+            "quality": 0.3,
+            "agreement": 0.2,
+            "stability": 0.1
+          }
+        },
+        "max_output_tokens": 1024,
+        "reasoning_effort": "low"
+      },
+      "category": "finite counting",
+      "preflight": {
+        "role": "proposer",
+        "request": {
+          "model": "gpt-oss:20b",
+          "messages": [
+            {
+              "role": "system",
+              "content": "Return the supplied integer in the answer field with a short rationale.\nUse the supplied schema for the response. For answer fields the schema specifies a JSON integer.\nJSON schema: {\"type\": \"object\", \"properties\": {\"answer\": {\"type\": \"integer\"}, \"rationale\": {\"type\": \"string\"}}, \"required\": [\"answer\", \"rationale\"], \"additionalProperties\": false}"
+            },
+            {
+              "role": "user",
+              "content": "Return the integer zero."
+            }
+          ],
+          "stream": false,
+          "format": {
+            "type": "object",
+            "properties": {
+              "answer": {
+                "type": "integer"
+              },
+              "rationale": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "answer",
+              "rationale"
+            ],
+            "additionalProperties": false
+          },
+          "think": "low",
+          "keep_alive": "10m",
+          "options": {
+            "temperature": 0,
+            "seed": 42,
+            "num_ctx": 4096,
+            "num_predict": 1024
+          }
+        },
+        "response": {
+          "model": "gpt-oss:20b",
+          "created_at": "2026-12-05T00:26:25.390476867Z",
+          "message": {
+            "role": "assistant",
+            "content": "{\"answer\":0,\"rationale\":\"The user explicitly requested the integer zero.\"}"
+          },
+          "done": true,
+          "done_reason": "stop",
+          "total_duration": 41818314628,
+          "load_duration": 26185714451,
+          "prompt_eval_count": 159,
+          "prompt_eval_cached_count": 0,
+          "prompt_eval_duration": 9940089000,
+          "eval_count": 41,
+          "eval_duration": 5542558000
+        },
+        "wall_seconds": 41.82480885299992
+      }
+    },
+    {
+      "kind": "manifest",
+      "revision": "56823e0da3a86d41cc7af45131a7800e431f6be8",
+      "started_utc": "2026-12-05T00:26:57.863215+00:00",
+      "runtime": {
+        "python": "3.12.16",
+        "os": "Linux-7.0.0-1018-aws-x86_64-with-glibc2.43",
+        "ollama": "0.40.3",
+        "model_digest": "f38aa0c53da5f8c49d08c43a99df24ff53167fe68e24664a7777288e7656fdfe",
+        "model_details": {
+          "parent_model": "dhiltgen/gpt-oss:20b-llamacpp",
+          "format": "gguf",
+          "family": "gpt-oss",
+          "families": [
+            "gpt-oss"
+          ],
+          "parameter_size": "20.9B",
+          "quantization_level": "MXFP4",
+          "context_length": 131072,
+          "embedding_length": 2880,
+          "runner": "llamacpp"
+        }
+      },
+      "protocol": {
+        "provider": "ollama",
+        "model": "gpt-oss:20b",
+        "endpoint": "http://127.0.0.1:11434/api/chat",
+        "runner_sha256": "66e2c2824a9063cc1e41681ad0c35b0330ea4249d00ce6d132ac090c2ca204d5",
+        "shared_runner_sha256": "56405fd18728fbb5b79bdc401d22ed189915a17c1d77801cb1250cfa8132ceea",
+        "tasks_sha256": "50d6b473ee651bed2b262689bcb5ad5101205896ab2fe529628b6f2824fe548e",
+        "config": {
+          "num_agents": 3,
+          "max_rounds": 2,
+          "consensus_threshold": 0.6,
+          "voting_strategy": "weighted",
+          "allow_self_vote": false,
+          "timeout_seconds": 130,
+          "personas": [
+            "pragmatist",
+            "skeptic",
+            "innovator",
+            "analyst",
+            "contrarian",
+            "systems-thinker",
+            "user-advocate",
+            "risk-manager"
+          ],
+          "confidence_weights": {
+            "support": 0.4,
+            "quality": 0.3,
+            "agreement": 0.2,
+            "stability": 0.1
+          }
+        },
+        "max_output_tokens": 1024,
+        "reasoning_effort": "low"
+      },
+      "category": "modular arithmetic",
+      "preflight": {
+        "role": "proposer",
+        "request": {
+          "model": "gpt-oss:20b",
+          "messages": [
+            {
+              "role": "system",
+              "content": "Return the supplied integer in the answer field with a short rationale.\nUse the supplied schema for the response. For answer fields the schema specifies a JSON integer.\nJSON schema: {\"type\": \"object\", \"properties\": {\"answer\": {\"type\": \"integer\"}, \"rationale\": {\"type\": \"string\"}}, \"required\": [\"answer\", \"rationale\"], \"additionalProperties\": false}"
+            },
+            {
+              "role": "user",
+              "content": "Return the integer zero."
+            }
+          ],
+          "stream": false,
+          "format": {
+            "type": "object",
+            "properties": {
+              "answer": {
+                "type": "integer"
+              },
+              "rationale": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "answer",
+              "rationale"
+            ],
+            "additionalProperties": false
+          },
+          "think": "low",
+          "keep_alive": "10m",
+          "options": {
+            "temperature": 0,
+            "seed": 42,
+            "num_ctx": 4096,
+            "num_predict": 1024
+          }
+        },
+        "response": {
+          "model": "gpt-oss:20b",
+          "created_at": "2026-12-05T00:26:57.861945651Z",
+          "message": {
+            "role": "assistant",
+            "content": "{\"answer\":0,\"rationale\":\"The user explicitly requested the integer zero.\"}"
+          },
+          "done": true,
+          "done_reason": "stop",
+          "total_duration": 37665644094,
+          "load_duration": 20162154113,
+          "prompt_eval_count": 159,
+          "prompt_eval_cached_count": 0,
+          "prompt_eval_duration": 9205774000,
+          "eval_count": 41,
+          "eval_duration": 8284931000
+        },
+        "wall_seconds": 37.676251111
+      }
+    },
+    {
+      "kind": "manifest",
+      "revision": "56823e0da3a86d41cc7af45131a7800e431f6be8",
+      "started_utc": "2026-12-05T00:26:54.782662+00:00",
+      "runtime": {
+        "python": "3.12.16",
+        "os": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.43",
+        "ollama": "0.40.3",
+        "model_digest": "f38aa0c53da5f8c49d08c43a99df24ff53167fe68e24664a7777288e7656fdfe",
+        "model_details": {
+          "parent_model": "dhiltgen/gpt-oss:20b-llamacpp",
+          "format": "gguf",
+          "family": "gpt-oss",
+          "families": [
+            "gpt-oss"
+          ],
+          "parameter_size": "20.9B",
+          "quantization_level": "MXFP4",
+          "context_length": 131072,
+          "embedding_length": 2880,
+          "runner": "llamacpp"
+        }
+      },
+      "protocol": {
+        "provider": "ollama",
+        "model": "gpt-oss:20b",
+        "endpoint": "http://127.0.0.1:11434/api/chat",
+        "runner_sha256": "66e2c2824a9063cc1e41681ad0c35b0330ea4249d00ce6d132ac090c2ca204d5",
+        "shared_runner_sha256": "56405fd18728fbb5b79bdc401d22ed189915a17c1d77801cb1250cfa8132ceea",
+        "tasks_sha256": "50d6b473ee651bed2b262689bcb5ad5101205896ab2fe529628b6f2824fe548e",
+        "config": {
+          "num_agents": 3,
+          "max_rounds": 2,
+          "consensus_threshold": 0.6,
+          "voting_strategy": "weighted",
+          "allow_self_vote": false,
+          "timeout_seconds": 130,
+          "personas": [
+            "pragmatist",
+            "skeptic",
+            "innovator",
+            "analyst",
+            "contrarian",
+            "systems-thinker",
+            "user-advocate",
+            "risk-manager"
+          ],
+          "confidence_weights": {
+            "support": 0.4,
+            "quality": 0.3,
+            "agreement": 0.2,
+            "stability": 0.1
+          }
+        },
+        "max_output_tokens": 1024,
+        "reasoning_effort": "low"
+      },
+      "category": "queue simulation",
+      "preflight": {
+        "role": "proposer",
+        "request": {
+          "model": "gpt-oss:20b",
+          "messages": [
+            {
+              "role": "system",
+              "content": "Return the supplied integer in the answer field with a short rationale.\nUse the supplied schema for the response. For answer fields the schema specifies a JSON integer.\nJSON schema: {\"type\": \"object\", \"properties\": {\"answer\": {\"type\": \"integer\"}, \"rationale\": {\"type\": \"string\"}}, \"required\": [\"answer\", \"rationale\"], \"additionalProperties\": false}"
+            },
+            {
+              "role": "user",
+              "content": "Return the integer zero."
+            }
+          ],
+          "stream": false,
+          "format": {
+            "type": "object",
+            "properties": {
+              "answer": {
+                "type": "integer"
+              },
+              "rationale": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "answer",
+              "rationale"
+            ],
+            "additionalProperties": false
+          },
+          "think": "low",
+          "keep_alive": "10m",
+          "options": {
+            "temperature": 0,
+            "seed": 42,
+            "num_ctx": 4096,
+            "num_predict": 1024
+          }
+        },
+        "response": {
+          "model": "gpt-oss:20b",
+          "created_at": "2026-12-05T00:26:54.781347857Z",
+          "message": {
+            "role": "assistant",
+            "content": "{\"answer\":0,\"rationale\":\"The user explicitly requested the integer zero.\"}"
+          },
+          "done": true,
+          "done_reason": "stop",
+          "total_duration": 38612243901,
+          "load_duration": 30654605113,
+          "prompt_eval_count": 159,
+          "prompt_eval_cached_count": 0,
+          "prompt_eval_duration": 4798027000,
+          "eval_count": 41,
+          "eval_duration": 3149183000
+        },
+        "wall_seconds": 38.616905001999996
+      }
+    },
+    {
+      "kind": "manifest",
+      "revision": "56823e0da3a86d41cc7af45131a7800e431f6be8",
+      "started_utc": "2026-12-05T00:27:01.954666+00:00",
+      "runtime": {
+        "python": "3.12.16",
+        "os": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.43",
+        "ollama": "0.40.3",
+        "model_digest": "f38aa0c53da5f8c49d08c43a99df24ff53167fe68e24664a7777288e7656fdfe",
+        "model_details": {
+          "parent_model": "dhiltgen/gpt-oss:20b-llamacpp",
+          "format": "gguf",
+          "family": "gpt-oss",
+          "families": [
+            "gpt-oss"
+          ],
+          "parameter_size": "20.9B",
+          "quantization_level": "MXFP4",
+          "context_length": 131072,
+          "embedding_length": 2880,
+          "runner": "llamacpp"
+        }
+      },
+      "protocol": {
+        "provider": "ollama",
+        "model": "gpt-oss:20b",
+        "endpoint": "http://127.0.0.1:11434/api/chat",
+        "runner_sha256": "66e2c2824a9063cc1e41681ad0c35b0330ea4249d00ce6d132ac090c2ca204d5",
+        "shared_runner_sha256": "56405fd18728fbb5b79bdc401d22ed189915a17c1d77801cb1250cfa8132ceea",
+        "tasks_sha256": "50d6b473ee651bed2b262689bcb5ad5101205896ab2fe529628b6f2824fe548e",
+        "config": {
+          "num_agents": 3,
+          "max_rounds": 2,
+          "consensus_threshold": 0.6,
+          "voting_strategy": "weighted",
+          "allow_self_vote": false,
+          "timeout_seconds": 130,
+          "personas": [
+            "pragmatist",
+            "skeptic",
+            "innovator",
+            "analyst",
+            "contrarian",
+            "systems-thinker",
+            "user-advocate",
+            "risk-manager"
+          ],
+          "confidence_weights": {
+            "support": 0.4,
+            "quality": 0.3,
+            "agreement": 0.2,
+            "stability": 0.1
+          }
+        },
+        "max_output_tokens": 1024,
+        "reasoning_effort": "low"
+      },
+      "category": "shortest paths",
+      "preflight": {
+        "role": "proposer",
+        "request": {
+          "model": "gpt-oss:20b",
+          "messages": [
+            {
+              "role": "system",
+              "content": "Return the supplied integer in the answer field with a short rationale.\nUse the supplied schema for the response. For answer fields the schema specifies a JSON integer.\nJSON schema: {\"type\": \"object\", \"properties\": {\"answer\": {\"type\": \"integer\"}, \"rationale\": {\"type\": \"string\"}}, \"required\": [\"answer\", \"rationale\"], \"additionalProperties\": false}"
+            },
+            {
+              "role": "user",
+              "content": "Return the integer zero."
+            }
+          ],
+          "stream": false,
+          "format": {
+            "type": "object",
+            "properties": {
+              "answer": {
+                "type": "integer"
+              },
+              "rationale": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "answer",
+              "rationale"
+            ],
+            "additionalProperties": false
+          },
+          "think": "low",
+          "keep_alive": "10m",
+          "options": {
+            "temperature": 0,
+            "seed": 42,
+            "num_ctx": 4096,
+            "num_predict": 1024
+          }
+        },
+        "response": {
+          "model": "gpt-oss:20b",
+          "created_at": "2026-12-05T00:27:01.95336584Z",
+          "message": {
+            "role": "assistant",
+            "content": "{\"answer\":0,\"rationale\":\"The user explicitly requested the integer zero.\"}"
+          },
+          "done": true,
+          "done_reason": "stop",
+          "total_duration": 42357397866,
+          "load_duration": 26685563796,
+          "prompt_eval_count": 159,
+          "prompt_eval_cached_count": 0,
+          "prompt_eval_duration": 9944764000,
+          "eval_count": 41,
+          "eval_duration": 5692977000
+        },
+        "wall_seconds": 42.362857778999995
+      }
+    }
+  ],
+  "arms": {
+    "baseline": {
+      "n": 24,
+      "correct": 22,
+      "accuracy": 0.9166666666666666,
+      "wrong": 2,
+      "invalid_format": 0,
+      "arm_errors": 0,
+      "requests": 24,
+      "call_errors": {},
+      "usage_reported_responses": 24,
+      "input_tokens": 7431,
+      "output_tokens": 6308,
+      "reasoning_tokens": null,
+      "total_wall_seconds": 1228.6887208920004,
+      "median_wall_seconds": 51.38193726450004
+    },
+    "debate": {
+      "n": 24,
+      "correct": 24,
+      "accuracy": 1.0,
+      "wrong": 0,
+      "invalid_format": 0,
+      "arm_errors": 0,
+      "requests": 231,
+      "call_errors": {
+        "ollama transport/decoding error (TimeoutError)": 63
+      },
+      "usage_reported_responses": 168,
+      "input_tokens": 70787,
+      "output_tokens": 31253,
+      "reasoning_tokens": null,
+      "total_wall_seconds": 9211.494445313001,
+      "median_wall_seconds": 377.1760700025
+    }
+  },
+  "paired": {
+    "both_correct": 22,
+    "baseline_only": 0,
+    "debate_only": 2,
+    "neither_correct": 0
+  }
+}
